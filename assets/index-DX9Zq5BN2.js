@@ -32789,78 +32789,108 @@ const vX = () => {
                     })]
                 })]
             }), l.jsxs("div", {
-                className: "payment-form-container",
-                children: [l.jsxs("div", {
-                    className: "mb-6",
-                    children: [l.jsx("div", {
-                        className: "mb-6",
-                        children: l.jsx("div", {
-                            className: "text-lg font-bold leading-7 text-foreground/80",
-                            children: "اختر طريقة الدفع"
-                        })
+    className: "payment-form-container",
+    children: [l.jsxs("div", {
+        className: "mb-6",
+        children: [l.jsx("div", {
+            className: "mb-6",
+            children: l.jsx("div", {
+                className: "text-lg font-bold leading-7 text-foreground/80",
+                children: "اختر طريقة الدفع"
+            })
+        }), l.jsxs("div", {
+            className: "flex flex-col gap-3",
+            children: [l.jsx("div", {
+                className: `border rounded-lg p-4 cursor-pointer transition-all duration-200 ${K === "credit_card" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"}`,
+                onClick: () => {
+                    te("credit_card"),
+                    Ye()
+                },
+                children: l.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [l.jsx("img", {
+                        src: CX,
+                        style: {
+                            height: 36
+                        },
+                        alt: "cards"
                     }), l.jsxs("div", {
-                        className: "flex flex-col gap-3",
+                        className: "font-bold",
+                        children: [w ? parseFloat(w).toFixed(2) : "0.00", " ر.س"]
+                    })]
+                })
+            }), 
+            // --- مربع خصم بطاقات الأهلي الائتمانية ---
+            l.jsx("div", {
+                className: `border rounded-lg p-4 cursor-pointer transition-all duration-200 ${K === "ahli_card" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"}`,
+                onClick: () => {
+                    te("ahli_card"),
+                    Ye()
+                },
+                children: l.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [l.jsxs("div", {
+                        className: "text-right",
                         children: [l.jsx("div", {
-                            className: `border rounded-lg p-4 cursor-pointer transition-all duration-200 ${K === "credit_card" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"}`,
-                            onClick: () => {
-                                te("credit_card"),
-                                Ye()
-                            }
-                            ,
-                            children: l.jsxs("div", {
-                                className: "flex items-center justify-between",
-                                children: [l.jsx("img", {
-                                    src: CX,
-                                    style: {
-                                        height: 36
-                                    },
-                                    alt: "cards"
-                                }), l.jsxs("div", {
-                                    className: "font-bold",
-                                    children: [w ? parseFloat(w).toFixed(2) : "0.00", " ر.س"]
-                                })]
-                            })
+                            className: "font-bold text-gray-800",
+                            children: "بطاقات الأهلي الائتمانية"
                         }), l.jsx("div", {
-                            className: `border rounded-lg p-4 cursor-pointer transition-all duration-200 ${K === "apple_pay" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"}`,
-                            onClick: () => {
-                                Os()
-                            }
-                            ,
-                            children: l.jsx("div", {
-                                className: "flex items-center justify-between",
-                                children: l.jsx("img", {
-                                    src: FX,
-                                    style: {
-                                        height: 36
-                                    },
-                                    alt: "apple"
-                                })
-                            })
+                            className: "text-xs text-gray-500 mt-1",
+                            children: "خصم 15% على بطاقات الأهلي الائتمانية"
                         })]
-                    }), Rs ? l.jsx("div", {
-                        className: "text-red-600 text-sm mt-3",
-                        children: "عذراً الدفع عن طريق أبل غير متوفر حاليا"
-                    }) : null, l.jsx("hr", {
-                        className: "my-4"
-                    }), l.jsx("div", {
-                        ref: re
-                    }), l.jsxs("h5", {
-                        className: "flex justify-end gap-2 items-center text-xs font-semibold leading-none text-gray-500 w-full",
-                        children: [l.jsx("img", {
-                            src: "data:image/svg+xml;charset=utf-8,%3Csvg width='38' height='25' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4Z' fill='%23fff'/%3E%3Cpath d='M15.215 5.85h7.57v13.604h-7.57V5.851Z' fill='%23FF5F00'/%3E%3Cpath d='M15.695 12.652a8.675 8.675 0 0 1 3.293-6.801A8.6 8.6 0 0 0 13.652 4 8.647 8.647 0 0 0 5 12.652a8.647 8.647 0 0 0 8.652 8.653 8.6 8.6 0 0 0 5.336-1.85 8.64 8.64 0 0 1-3.293-6.803Z' fill='%23EB001B'/%3E%3Cpath d='M33 12.652a8.647 8.647 0 0 1-8.652 8.653 8.6 8.6 0 0 1-5.336-1.85 8.603 8.603 0 0 0 3.293-6.803 8.675 8.675 0 0 0-3.293-6.801A8.6 8.6 0 0 1 24.348 4C29.13 4 33 7.894 33 12.652Z' fill='%23F79E1B'/%3E%3Crect x='.5' y='.5' width='37' height='24' rx='3.5' stroke='%23DFE5EB'/%3E%3C/svg%3E",
-                            width: "38px",
-                            height: "25px"
-                        }), l.jsx("img", {
-                            src: "data:image/svg+xml;charset=utf-8,%3Csvg width='38' height='25' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='38' height='25' rx='4' fill='%23fff'/%3E%3Cpath d='m15.631 8.16-3.666 8.808H9.573L7.77 9.94c-.109-.433-.204-.592-.538-.774C6.687 8.87 5.79 8.59 5 8.417l.054-.255h3.85c.49 0 .932.329 1.043.898l.952 5.097 2.355-5.995 2.377-.002Zm9.37 5.934c.01-2.325-3.192-2.453-3.17-3.492.007-.315.306-.652.96-.737.323-.042 1.217-.075 2.229.394l.397-1.868A6.059 6.059 0 0 0 23.3 8c-2.236 0-3.811 1.197-3.824 2.91-.015 1.268 1.123 1.976 1.98 2.398.883.431 1.179.71 1.174 1.094-.006.59-.703.852-1.355.862-1.137.018-1.796-.31-2.323-.557l-.41 1.93c.529.244 1.506.457 2.516.469 2.38.001 3.935-1.183 3.942-3.013Zm5.906 2.875H33L31.173 8.16h-1.931c-.435 0-.8.254-.963.646l-3.395 8.162h2.376l.471-1.316h2.904l.272 1.317Zm-2.524-3.12 1.191-3.308.686 3.307h-1.877Zm-9.52-5.689-1.871 8.808H14.73l1.871-8.808h2.262Z' fill='%231434CB'/%3E%3Crect x='.5' y='.5' width='37' height='24' rx='3.5' stroke='%23DFE5EB'/%3E%3C/svg%3E",
-                            width: "38px",
-                            height: "25px"
-                        }), l.jsx("img", {
-                            src: NX,
-                            width: "38px",
-                            height: "25px"
+                    }), l.jsxs("div", {
+                        className: "flex flex-col items-end",
+                        children: [l.jsxs("div", {
+                            className: "text-xs text-red-500 line-through",
+                            children: [w ? parseFloat(w).toFixed(2) : "0.00", " ريال"]
+                        }), l.jsxs("div", {
+                            className: "font-bold text-gray-800",
+                            children: [w ? (parseFloat(w) * 0.85).toFixed(2) : "0.00", " ريال"]
                         })]
                     })]
-                }), (K === "credit_card" || K === "apple_pay") && l.jsxs("form", {
+                })
+            }),
+            // --------------------------------------
+            l.jsx("div", {
+                className: `border rounded-lg p-4 cursor-pointer transition-all duration-200 ${K === "apple_pay" ? "border-blue-500 bg-blue-50" : "border-gray-200 hover:border-gray-300"}`,
+                onClick: () => {
+                    Os()
+                },
+                children: l.jsx("div", {
+                    className: "flex items-center justify-between",
+                    children: l.jsx("img", {
+                        src: FX,
+                        style: {
+                            height: 36
+                        },
+                        alt: "apple"
+                    })
+                })
+            })]
+        }), Rs ? l.jsx("div", {
+            className: "text-red-600 text-sm mt-3",
+            children: "عذراً الدفع عن طريق أبل غير متوفر حاليا"
+        }) : null, l.jsx("hr", {
+            className: "my-4"
+        }), l.jsx("div", {
+            ref: re
+        }), l.jsxs("h5", {
+            className: "flex justify-end gap-2 items-center text-xs font-semibold leading-none text-gray-500 w-full",
+            children: [l.jsx("img", {
+                src: "data:image/svg+xml;charset=utf-8,%3Csvg width='38' height='25' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4Z' fill='%23fff'/%3E%3Cpath d='M15.215 5.85h7.57v13.604h-7.57V5.851Z' fill='%23FF5F00'/%3E%3Cpath d='M15.695 12.652a8.675 8.675 0 0 1 3.293-6.801A8.6 8.6 0 0 0 13.652 4 8.647 8.647 0 0 0 5 12.652a8.647 8.647 0 0 0 8.652 8.653 8.6 8.6 0 0 0 5.336-1.85 8.64 8.64 0 0 1-3.293-6.803Z' fill='%23EB001B'/%3E%3Cpath d='M33 12.652a8.647 8.647 0 0 1-8.652 8.653 8.6 8.6 0 0 1-5.336-1.85 8.603 8.603 0 0 0 3.293-6.803 8.675 8.675 0 0 0-3.293-6.801A8.6 8.6 0 0 1 24.348 4C29.13 4 33 7.894 33 12.652Z' fill='%23F79E1B'/%3E%3Crect x='.5' y='.5' width='37' height='24' rx='3.5' stroke='%23DFE5EB'/%3E%3C/svg%3E",
+                width: "38px",
+                height: "25px"
+            }), l.jsx("img", {
+                src: "data:image/svg+xml;charset=utf-8,%3Csvg width='38' height='25' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='38' height='25' rx='4' fill='%23fff'/%3E%3Cpath d='m15.631 8.16-3.666 8.808H9.573L7.77 9.94c-.109-.433-.204-.592-.538-.774C6.687 8.87 5.79 8.59 5 8.417l.054-.255h3.85c.49 0 .932.329 1.043.898l.952 5.097 2.355-5.995 2.377-.002Zm9.37 5.934c.01-2.325-3.192-2.453-3.17-3.492.007-.315.306-.652.96-.737.323-.042 1.217-.075 2.229.394l.397-1.868A6.059 6.059 0 0 0 23.3 8c-2.236 0-3.811 1.197-3.824 2.91-.015 1.268 1.123 1.976 1.98 2.398.883.431 1.179.71 1.174 1.094-.006.59-.703.852-1.355.862-1.137.018-1.796-.31-2.323-.557l-.41 1.93c.529.244 1.506.457 2.516.469 2.38.001 3.935-1.183 3.942-3.013Zm5.906 2.875H33L31.173 8.16h-1.931c-.435 0-.8.254-.963.646l-3.395 8.162h2.376l.471-1.316h2.904l.272 1.317Zm-2.524-3.12 1.191-3.308.686 3.307h-1.877Zm-9.52-5.689-1.871 8.808H14.73l1.871-8.808h2.262Z' fill='%231434CB'/%3E%3Crect x='.5' y='.5' width='37' height='24' rx='3.5' stroke='%23DFE5EB'/%3E%3C/svg%3E",
+                width: "38px",
+                height: "25px"
+            }), l.jsx("img", {
+                src: NX,
+                width: "38px",
+                height: "25px"
+            })]
+        })]
+    }), (K === "credit_card" || K === "apple_pay") && l.jsxs("form", {
                     onSubmit: K === "apple_pay" ? ze : Tt,
                     className: "space-y-4 mt-4",
                     children: [l.jsxs("div", {
